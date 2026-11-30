@@ -98,8 +98,15 @@ def case_payload(row: pd.Series, minutes: int = 10) -> dict:
     """Raw metrics of a held-out case, cropped to +/- `minutes` around the fault."""
     case = Case(**{k: row[k] for k in Case.__dataclass_fields__ if k in row}
                 | {"traces_path": None})
-    raw = pd.read_csv(resolve(case.metrics_path))
-    df = clean(raw, case.system)
+    path = resolve(case.metrics_path)
+    if path.exists():
+        df = clean(pd.read_csv(path), case.system)
+    else:
+        # raw benchmark not present (e.g. Docker without data/raw): use the cleaned, unscaled
+        # copy written by preprocess.py
+        cfg = load_config()
+        cached = resolve(cfg["paths"]["processed"]) / "cases" / f"{case.case_id.replace('/', '__')}.raw.parquet"
+        df = pd.read_parquet(cached).drop(columns=["label"])
     df = df[(df["time"] >= case.inject_time - minutes * 60) & (df["time"] < case.inject_time + minutes * 60)]
     return {"time": df["time"].astype(int).tolist(),
             "metrics": {c: df[c].astype(float).round(6).tolist() for c in df.columns if c != "time"}}
