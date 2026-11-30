@@ -1,0 +1,26 @@
+%% C4 Level 3 - Components of the Inference API
+flowchart TB
+    classDef comp fill:#85bbf0,color:#000,stroke:#5d82a8
+    classDef ext fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef store fill:#438dd5,color:#fff,stroke:#2e6295
+
+    dash["Dashboard<br/>[Container]"]:::ext
+    subgraph api["Inference API [container boundary]"]
+        direction TB
+        guard["<b>Guard middleware</b><br/>body-size cap,<br/>security headers"]:::comp
+        auth["<b>Auth + RBAC</b><br/>hashed API keys,<br/>viewer / operator / admin"]:::comp
+        rl["<b>Rate limiter</b><br/>sliding 60 s window per key"]:::comp
+        val["<b>Schema validation</b><br/>Pydantic ScoreRequest"]:::comp
+        prep["<b>Preprocessing</b><br/>same functions as training:<br/>clean, 1 s grid, z-score,<br/>service tensor"]:::comp
+        reg["<b>Model registry</b><br/>lazy, thread-safe loading"]:::comp
+        det["<b>Detectors</b><br/>3-sigma, Isolation Forest,<br/>LSTM-AE"]:::comp
+        rank["<b>RCA ranking</b><br/>per-service scores after<br/>first alarm / fault time"]:::comp
+        aud["<b>Audit logger</b><br/>no request bodies"]:::comp
+    end
+    art[("Model artefacts")]:::store
+    log[("Audit log")]:::store
+
+    dash --> guard --> auth --> rl --> val --> prep --> det --> rank
+    reg --> det
+    reg -- "reads" --> art
+    auth --> aud --> log

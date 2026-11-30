@@ -1,0 +1,30 @@
+%% C4 Level 2 - Containers
+flowchart TB
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef cont fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef store fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef ext fill:#999999,color:#fff,stroke:#6b6b6b
+
+    user["<b>Operator / Viewer / Admin</b><br/>[Person]"]:::person
+    zen["<b>Zenodo (RCAEval)</b><br/>[External]"]:::ext
+
+    subgraph archad["archad [software system boundary]"]
+        direction TB
+        dash["<b>Dashboard</b><br/>[Container: Streamlit]<br/>Login with API key, session expiry,<br/>score a case, results, admin views"]:::cont
+        api["<b>Inference API</b><br/>[Container: FastAPI + Uvicorn]<br/>Auth + RBAC, rate limiting, validation,<br/>preprocessing, scoring, RCA ranking"]:::cont
+        pipe["<b>Data pipeline</b><br/>[Container: Python CLI]<br/>download_data.py, preprocess.py<br/>clean, label, z-score, split, graph"]:::cont
+        train["<b>Training and evaluation</b><br/>[Container: Python CLI, PyTorch, scikit-learn]<br/>3-sigma, Isolation Forest, LSTM-AE, (GNN)<br/>thresholds, metrics, figures"]:::cont
+        raw[("<b>Raw + processed data</b><br/>[File store: CSV, Parquet, NPZ]")]:::store
+        art[("<b>Model artefacts</b><br/>[File store: .pt, .joblib, meta.json,<br/>results CSV]")]:::store
+        sec[("<b>Key store + audit log</b><br/>[Docker secret: hashed keys;<br/>JSON-lines audit]")]:::store
+    end
+
+    user -- "Uses [HTTP, localhost:8501]" --> dash
+    dash -- "REST + X-API-Key<br/>[JSON, fixed internal URL]" --> api
+    dash -- "Reads held-out cases [read-only]" --> raw
+    zen -- "HTTPS download,<br/>MD5 + SHA-256 verified" --> pipe
+    pipe -- "Writes" --> raw
+    train -- "Reads" --> raw
+    train -- "Writes" --> art
+    api -- "Loads models<br/>[read-only]" --> art
+    api -- "Verifies keys, writes audit" --> sec

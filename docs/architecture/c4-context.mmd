@@ -1,0 +1,16 @@
+%% C4 Level 1 - System context
+flowchart LR
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef system fill:#1168bd,color:#fff,stroke:#0b4884
+    classDef ext fill:#999999,color:#fff,stroke:#6b6b6b
+
+    op["<b>SRE / Operator</b><br/>[Person]<br/>Investigates incidents in a<br/>microservice system"]:::person
+    adm["<b>Administrator</b><br/>[Person]<br/>Manages API keys,<br/>reviews audit log"]:::person
+    arch["<b>archad</b><br/>[Software system]<br/>Detects anomalies in service metrics and<br/>ranks likely root-cause services using the<br/>service dependency graph"]:::system
+    ms["<b>Monitored microservice system</b><br/>[External system]<br/>Online Boutique / Sock Shop / Train Ticket<br/>(metrics + traces)"]:::ext
+    rca["<b>RCAEval benchmark</b><br/>[External dataset, Zenodo]<br/>735 labelled failure cases"]:::ext
+
+    op -- "Views anomaly scores and<br/>root-cause ranking<br/>[browser]" --> arch
+    adm -- "Manages keys, audits access" --> arch
+    ms -- "Telemetry windows<br/>(metrics JSON)" --> arch
+    rca -- "Offline download for training<br/>and evaluation (checksummed)" --> arch
