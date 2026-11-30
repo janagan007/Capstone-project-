@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+data
+artifacts
+reports
+secrets
+logs
+.env
+**/__pycache__
+.pytest_cache
+notebooks
+tests
+docs
+*.zip
