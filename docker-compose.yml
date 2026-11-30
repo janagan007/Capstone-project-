@@ -1,0 +1,45 @@
+# Usage:  docker compose up --build
+# Requires: artifacts/m2 (python -m archad.evaluation.run), secrets/api_keys.json
+#           (python scripts/create_api_key.py ...), data/ (for the dashboard's case picker)
+services:
+  api:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: uvicorn archad.service.app:app --host 0.0.0.0 --port 8000 --workers 1
+    env_file: [.env]
+    environment:
+      ARCHAD_ARTIFACTS: /app/artifacts/m2
+      ARCHAD_KEYS_FILE: /run/secrets/api_keys
+      ARCHAD_AUDIT_FILE: /app/logs/audit.jsonl
+    secrets: [api_keys]
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./logs:/app/logs
+    ports: ["127.0.0.1:8000:8000"]          # only reachable from this computer
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  dashboard:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: streamlit run src/archad/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    env_file: [.env]
+    environment:
+      ARCHAD_API_URL: http://api:8000
+      HOME: /tmp
+    volumes:
+      - ./data:/app/data:ro
+    ports: ["127.0.0.1:8501:8501"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api: { condition: service_healthy }
+
+secrets:
+  api_keys:
+    file: ./secrets/api_keys.json
