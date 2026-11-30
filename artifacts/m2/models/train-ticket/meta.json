@@ -1,0 +1,274 @@
+{
+  "system": "train-ticket",
+  "vocab": [
+    "ts-admin-basic-info-service",
+    "ts-admin-order-service",
+    "ts-admin-route-service",
+    "ts-admin-travel-service",
+    "ts-admin-user-service",
+    "ts-assurance-mongo",
+    "ts-assurance-service",
+    "ts-auth-mongo",
+    "ts-auth-service",
+    "ts-avatar-service",
+    "ts-basic-service",
+    "ts-cancel-service",
+    "ts-config-mongo",
+    "ts-config-service",
+    "ts-consign-mongo",
+    "ts-consign-price-mongo",
+    "ts-consign-price-service",
+    "ts-consign-service",
+    "ts-contacts-mongo",
+    "ts-contacts-service",
+    "ts-execute-service",
+    "ts-food-map-mongo",
+    "ts-food-map-service",
+    "ts-food-mongo",
+    "ts-food-mysql",
+    "ts-food-service",
+    "ts-inside-payment-mongo",
+    "ts-inside-payment-service",
+    "ts-news-service",
+    "ts-notification-mongo",
+    "ts-notification-service",
+    "ts-order-mongo",
+    "ts-order-other-mongo",
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-mongo",
+    "ts-payment-service",
+    "ts-preserve-mongo",
+    "ts-preserve-other-mongo",
+    "ts-preserve-other-service",
+    "ts-preserve-service",
+    "ts-price-mongo",
+    "ts-price-service",
+    "ts-rebook-service",
+    "ts-route-mongo",
+    "ts-route-plan-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-security-mongo",
+    "ts-security-service",
+    "ts-station-mongo",
+    "ts-station-service",
+    "ts-ticket-office-mongo",
+    "ts-ticket-office-service",
+    "ts-ticketinfo-service",
+    "ts-train-mongo",
+    "ts-train-service",
+    "ts-travel-mongo",
+    "ts-travel-plan-service",
+    "ts-travel-service",
+    "ts-travel2-mongo",
+    "ts-travel2-service",
+    "ts-ui-dashboard",
+    "ts-user-mongo",
+    "ts-user-service",
+    "ts-verification-code-service",
+    "ts-voucher-mysql",
+    "ts-voucher-service"
+  ],
+  "thresholds": {
+    "3-sigma": 2.7456870079040527,
+    "isolation-forest": 0.4749896227947545,
+    "lstm-ae": 0.37152921560719526
+  },
+  "metric_types": [
+    "cpu",
+    "mem",
+    "latency",
+    "workload",
+    "error",
+    "disk",
+    "net"
+  ],
+  "lstm_ae_parameters": 196860,
+  "lstm_ae_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2746151717686143,
+      "val_loss": 0.2530948888599326,
+      "seconds": 8.09
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2424120672452705,
+      "val_loss": 0.2458803799721079,
+      "seconds": 5.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2283546141819852,
+      "val_loss": 0.24302156422116342,
+      "seconds": 4.88
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.21871967412280743,
+      "val_loss": 0.24047936121258168,
+      "seconds": 4.71
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.21097331057265628,
+      "val_loss": 0.23899439597348554,
+      "seconds": 4.5
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.20489816183161663,
+      "val_loss": 0.2365585296635234,
+      "seconds": 5.59
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.20001063918484097,
+      "val_loss": 0.23401186546054456,
+      "seconds": 5.28
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.19567853135071034,
+      "val_loss": 0.23156815112183948,
+      "seconds": 5.18
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.19194677450605854,
+      "val_loss": 0.22888353027335,
+      "seconds": 5.23
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.18864466790212403,
+      "val_loss": 0.2268607747500096,
+      "seconds": 5.18
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.18568931530010446,
+      "val_loss": 0.22478648705220003,
+      "seconds": 5.57
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.18305845558825617,
+      "val_loss": 0.22366269270214464,
+      "seconds": 5.24
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.18081156540354457,
+      "val_loss": 0.22257792199970386,
+      "seconds": 5.49
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.17890714435584684,
+      "val_loss": 0.22153937226588574,
+      "seconds": 5.31
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.17727922008489613,
+      "val_loss": 0.220385397946069,
+      "seconds": 5.77
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.17584989647252844,
+      "val_loss": 0.21965345855152935,
+      "seconds": 5.43
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.1745989130432817,
+      "val_loss": 0.22006486033627745,
+      "seconds": 5.34
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.17348397157425546,
+      "val_loss": 0.219747930125359,
+      "seconds": 5.4
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.17249886107736406,
+      "val_loss": 0.2197541218667949,
+      "seconds": 6.28
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.17162563293716593,
+      "val_loss": 0.21931564574394752,
+      "seconds": 8.01
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.17085817842855366,
+      "val_loss": 0.21979231504125332,
+      "seconds": 6.77
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.17015205469882452,
+      "val_loss": 0.2196436549436062,
+      "seconds": 5.8
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.16951705225563923,
+      "val_loss": 0.21940793294425404,
+      "seconds": 5.84
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.16893719832831566,
+      "val_loss": 0.21958010897177074,
+      "seconds": 7.24
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.1684114667837044,
+      "val_loss": 0.21988367976945475,
+      "seconds": 7.53
+    }
+  ],
+  "fit": {
+    "3-sigma": {
+      "fit_seconds": 0.1
+    },
+    "isolation-forest": {
+      "fit_seconds": 1.2
+    },
+    "lstm-ae": {
+      "fit_seconds": 147.6
+    }
+  },
+  "config": {
+    "isolation_forest": {
+      "window": 60,
+      "n_estimators": 200,
+      "max_samples": 256,
+      "train_stride": 5
+    },
+    "lstm_ae": {
+      "window": 60,
+      "hidden": 64,
+      "latent": 32,
+      "layers": 1,
+      "lr": 0.001,
+      "batch_size": 128,
+      "epochs": 30,
+      "patience": 5,
+      "train_stride": 5,
+      "score_last": 10
+    },
+    "three_sigma": {
+      "k": 3.0
+    }
+  }
+}

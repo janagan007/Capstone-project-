@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "quick": false,
+  "synthetic_data": false,
+  "systems": [
+    "online-boutique",
+    "sock-shop",
+    "train-ticket"
+  ],
+  "minutes": 7.57,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "torch": "2.15.0+cu132",
+    "cuda": false,
+    "ram_gb": 8.4
+  },
+  "models": {
+    "three_sigma": {
+      "k": 3.0
+    },
+    "isolation_forest": {
+      "window": 60,
+      "n_estimators": 200,
+      "max_samples": 256,
+      "train_stride": 5
+    },
+    "lstm_ae": {
+      "window": 60,
+      "hidden": 64,
+      "latent": 32,
+      "layers": 1,
+      "lr": 0.001,
+      "batch_size": 128,
+      "epochs": 30,
+      "patience": 5,
+      "train_stride": 5,
+      "score_last": 10
+    }
+  },
+  "windows": {
+    "length": 60,
+    "stride": 10
+  },
+  "preprocessing": {
+    "minutes_before": 10,
+    "minutes_after": 10,
+    "resample_seconds": 1,
+    "drop_latency_p50": true,
+    "min_std": 1e-08,
+    "clip_z": 1000000.0,
+    "transform": "slog"
+  }
+}

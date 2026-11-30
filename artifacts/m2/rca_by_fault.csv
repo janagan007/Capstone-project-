@@ -1,0 +1,133 @@
+system,split,model,fault,AC@1,AC@3,Avg@5,cases
+online-boutique,test,3-sigma,cpu,0.4,1.0,0.8800000000000001,5
+online-boutique,test,3-sigma,delay,0.0,0.2,0.2,5
+online-boutique,test,3-sigma,disk,0.4,1.0,0.8,5
+online-boutique,test,3-sigma,loss,0.2,0.8,0.72,5
+online-boutique,test,3-sigma,mem,0.4,1.0,0.8800000000000001,5
+online-boutique,test,isolation-forest,cpu,1.0,1.0,1.0,5
+online-boutique,test,isolation-forest,delay,0.2,0.6,0.6,5
+online-boutique,test,isolation-forest,disk,1.0,1.0,1.0,5
+online-boutique,test,isolation-forest,loss,0.4,1.0,0.76,5
+online-boutique,test,isolation-forest,mem,1.0,1.0,1.0,5
+online-boutique,test,lstm-ae,cpu,0.4,1.0,0.8400000000000001,5
+online-boutique,test,lstm-ae,delay,0.2,0.4,0.32,5
+online-boutique,test,lstm-ae,disk,0.8,1.0,0.96,5
+online-boutique,test,lstm-ae,loss,0.2,0.6,0.6,5
+online-boutique,test,lstm-ae,mem,1.0,1.0,1.0,5
+online-boutique,test,BARO (reference),cpu,0.8,1.0,0.96,5
+online-boutique,test,BARO (reference),delay,0.0,0.2,0.2,5
+online-boutique,test,BARO (reference),disk,0.2,0.8,0.68,5
+online-boutique,test,BARO (reference),loss,0.0,0.4,0.48,5
+online-boutique,test,BARO (reference),mem,1.0,1.0,1.0,5
+online-boutique,generalisation,3-sigma,cpu,0.8,0.9333333333333333,0.9200000000000002,15
+online-boutique,generalisation,3-sigma,delay,0.6,1.0,0.8666666666666666,15
+online-boutique,generalisation,3-sigma,disk,1.0,1.0,1.0,15
+online-boutique,generalisation,3-sigma,loss,0.3333333333333333,0.8666666666666667,0.76,15
+online-boutique,generalisation,3-sigma,mem,0.8,1.0,0.96,15
+online-boutique,generalisation,3-sigma,socket,0.8666666666666667,1.0,0.9733333333333334,15
+online-boutique,generalisation,isolation-forest,cpu,1.0,1.0,1.0,15
+online-boutique,generalisation,isolation-forest,delay,0.6666666666666666,0.9333333333333333,0.8800000000000001,15
+online-boutique,generalisation,isolation-forest,disk,1.0,1.0,1.0,15
+online-boutique,generalisation,isolation-forest,loss,0.6666666666666666,1.0,0.9199999999999999,15
+online-boutique,generalisation,isolation-forest,mem,1.0,1.0,1.0,15
+online-boutique,generalisation,isolation-forest,socket,1.0,1.0,1.0,15
+online-boutique,generalisation,lstm-ae,cpu,0.8666666666666667,1.0,0.9733333333333334,15
+online-boutique,generalisation,lstm-ae,delay,0.6666666666666666,1.0,0.8933333333333333,15
+online-boutique,generalisation,lstm-ae,disk,0.8666666666666667,1.0,0.9733333333333334,15
+online-boutique,generalisation,lstm-ae,loss,0.4666666666666667,1.0,0.8533333333333333,15
+online-boutique,generalisation,lstm-ae,mem,0.9333333333333333,1.0,0.9866666666666667,15
+online-boutique,generalisation,lstm-ae,socket,0.8,1.0,0.96,15
+online-boutique,generalisation,BARO (reference),cpu,0.0,0.8,0.6399999999999999,15
+online-boutique,generalisation,BARO (reference),delay,0.0,0.8,0.6666666666666667,15
+online-boutique,generalisation,BARO (reference),disk,0.13333333333333333,1.0,0.8133333333333332,15
+online-boutique,generalisation,BARO (reference),loss,0.4,0.8666666666666667,0.8,15
+online-boutique,generalisation,BARO (reference),mem,0.3333333333333333,1.0,0.8666666666666666,15
+online-boutique,generalisation,BARO (reference),socket,0.0,0.8,0.6666666666666667,15
+sock-shop,test,3-sigma,cpu,0.8,0.8,0.8800000000000001,5
+sock-shop,test,3-sigma,delay,0.6,0.8,0.76,5
+sock-shop,test,3-sigma,disk,0.8,1.0,0.96,5
+sock-shop,test,3-sigma,loss,0.4,0.8,0.76,5
+sock-shop,test,3-sigma,mem,0.8,1.0,0.96,5
+sock-shop,test,isolation-forest,cpu,1.0,1.0,1.0,5
+sock-shop,test,isolation-forest,delay,0.6,0.8,0.76,5
+sock-shop,test,isolation-forest,disk,1.0,1.0,1.0,5
+sock-shop,test,isolation-forest,loss,0.4,1.0,0.8,5
+sock-shop,test,isolation-forest,mem,1.0,1.0,1.0,5
+sock-shop,test,lstm-ae,cpu,0.6,0.6,0.6799999999999999,5
+sock-shop,test,lstm-ae,delay,0.6,0.6,0.64,5
+sock-shop,test,lstm-ae,disk,1.0,1.0,1.0,5
+sock-shop,test,lstm-ae,loss,0.4,0.8,0.68,5
+sock-shop,test,lstm-ae,mem,1.0,1.0,1.0,5
+sock-shop,test,BARO (reference),cpu,0.6,0.6,0.6799999999999999,5
+sock-shop,test,BARO (reference),delay,0.6,0.6,0.72,5
+sock-shop,test,BARO (reference),disk,0.8,1.0,0.9199999999999999,5
+sock-shop,test,BARO (reference),loss,0.6,0.8,0.8,5
+sock-shop,test,BARO (reference),mem,1.0,1.0,1.0,5
+sock-shop,generalisation,3-sigma,cpu,0.8,1.0,0.9466666666666667,15
+sock-shop,generalisation,3-sigma,delay,0.6,0.8666666666666667,0.8266666666666668,15
+sock-shop,generalisation,3-sigma,disk,0.8666666666666667,1.0,0.96,15
+sock-shop,generalisation,3-sigma,loss,0.3333333333333333,1.0,0.8133333333333332,15
+sock-shop,generalisation,3-sigma,mem,0.6666666666666666,1.0,0.9066666666666666,15
+sock-shop,generalisation,3-sigma,socket,0.6666666666666666,1.0,0.9199999999999999,15
+sock-shop,generalisation,isolation-forest,cpu,1.0,1.0,1.0,15
+sock-shop,generalisation,isolation-forest,delay,0.6666666666666666,0.8666666666666667,0.8266666666666668,15
+sock-shop,generalisation,isolation-forest,disk,1.0,1.0,1.0,15
+sock-shop,generalisation,isolation-forest,loss,0.9333333333333333,1.0,0.9733333333333334,15
+sock-shop,generalisation,isolation-forest,mem,1.0,1.0,1.0,15
+sock-shop,generalisation,isolation-forest,socket,1.0,1.0,1.0,15
+sock-shop,generalisation,lstm-ae,cpu,0.8,1.0,0.96,15
+sock-shop,generalisation,lstm-ae,delay,0.5333333333333333,0.7333333333333333,0.7466666666666667,15
+sock-shop,generalisation,lstm-ae,disk,0.8666666666666667,0.9333333333333333,0.9466666666666667,15
+sock-shop,generalisation,lstm-ae,loss,0.8,1.0,0.9333333333333333,15
+sock-shop,generalisation,lstm-ae,mem,0.9333333333333333,1.0,0.9866666666666667,15
+sock-shop,generalisation,lstm-ae,socket,0.9333333333333333,1.0,0.9866666666666667,15
+sock-shop,generalisation,BARO (reference),cpu,0.0,1.0,0.8,15
+sock-shop,generalisation,BARO (reference),delay,0.0,0.8666666666666667,0.68,15
+sock-shop,generalisation,BARO (reference),disk,0.0,0.9333333333333333,0.7733333333333333,15
+sock-shop,generalisation,BARO (reference),loss,0.2,1.0,0.8,15
+sock-shop,generalisation,BARO (reference),mem,0.2,1.0,0.8266666666666665,15
+sock-shop,generalisation,BARO (reference),socket,0.0,0.9333333333333333,0.7066666666666667,15
+train-ticket,test,3-sigma,cpu,0.2,0.6,0.64,5
+train-ticket,test,3-sigma,delay,0.2,0.6,0.5200000000000001,5
+train-ticket,test,3-sigma,disk,0.2,0.6,0.5599999999999999,5
+train-ticket,test,3-sigma,loss,0.4,0.8,0.68,5
+train-ticket,test,3-sigma,mem,0.6,1.0,0.8800000000000001,5
+train-ticket,test,isolation-forest,cpu,0.8,1.0,0.9199999999999999,5
+train-ticket,test,isolation-forest,delay,0.2,0.6,0.6799999999999999,5
+train-ticket,test,isolation-forest,disk,1.0,1.0,1.0,5
+train-ticket,test,isolation-forest,loss,0.2,0.8,0.76,5
+train-ticket,test,isolation-forest,mem,1.0,1.0,1.0,5
+train-ticket,test,lstm-ae,cpu,0.4,0.8,0.76,5
+train-ticket,test,lstm-ae,delay,0.0,0.8,0.6,5
+train-ticket,test,lstm-ae,disk,0.4,1.0,0.8,5
+train-ticket,test,lstm-ae,loss,0.4,0.6,0.56,5
+train-ticket,test,lstm-ae,mem,1.0,1.0,1.0,5
+train-ticket,test,BARO (reference),cpu,0.4,0.4,0.44000000000000006,5
+train-ticket,test,BARO (reference),delay,0.2,0.6,0.64,5
+train-ticket,test,BARO (reference),disk,0.4,0.6,0.64,5
+train-ticket,test,BARO (reference),loss,0.8,0.8,0.8,5
+train-ticket,test,BARO (reference),mem,1.0,1.0,1.0,5
+train-ticket,generalisation,3-sigma,cpu,0.06666666666666667,0.4,0.3466666666666667,15
+train-ticket,generalisation,3-sigma,delay,0.2,0.4666666666666667,0.4666666666666667,15
+train-ticket,generalisation,3-sigma,disk,1.0,1.0,1.0,15
+train-ticket,generalisation,3-sigma,loss,0.26666666666666666,0.4666666666666667,0.4666666666666667,15
+train-ticket,generalisation,3-sigma,mem,0.7333333333333333,0.8,0.8266666666666665,15
+train-ticket,generalisation,3-sigma,socket,0.13333333333333333,0.5333333333333333,0.4533333333333333,15
+train-ticket,generalisation,isolation-forest,cpu,0.9333333333333333,1.0,0.9733333333333334,15
+train-ticket,generalisation,isolation-forest,delay,0.4666666666666667,0.8666666666666667,0.8,15
+train-ticket,generalisation,isolation-forest,disk,1.0,1.0,1.0,15
+train-ticket,generalisation,isolation-forest,loss,0.3333333333333333,0.6666666666666666,0.5866666666666667,15
+train-ticket,generalisation,isolation-forest,mem,1.0,1.0,1.0,15
+train-ticket,generalisation,isolation-forest,socket,1.0,1.0,1.0,15
+train-ticket,generalisation,lstm-ae,cpu,0.13333333333333333,0.4666666666666667,0.4,15
+train-ticket,generalisation,lstm-ae,delay,0.2,0.5333333333333333,0.4533333333333333,15
+train-ticket,generalisation,lstm-ae,disk,1.0,1.0,1.0,15
+train-ticket,generalisation,lstm-ae,loss,0.13333333333333333,0.4666666666666667,0.42666666666666664,15
+train-ticket,generalisation,lstm-ae,mem,0.8,0.9333333333333333,0.8933333333333333,15
+train-ticket,generalisation,lstm-ae,socket,0.2,0.6,0.5199999999999999,15
+train-ticket,generalisation,BARO (reference),cpu,0.4666666666666667,0.8,0.72,15
+train-ticket,generalisation,BARO (reference),delay,0.4666666666666667,0.6666666666666666,0.6266666666666666,15
+train-ticket,generalisation,BARO (reference),disk,1.0,1.0,1.0,15
+train-ticket,generalisation,BARO (reference),loss,0.5333333333333333,0.6,0.64,15
+train-ticket,generalisation,BARO (reference),mem,0.9333333333333333,1.0,0.9866666666666667,15
+train-ticket,generalisation,BARO (reference),socket,0.6,0.8666666666666667,0.8266666666666668,15

@@ -1,0 +1,38 @@
+{
+  "RE1-OB.zip": {
+    "bytes": 30966778,
+    "md5": "47cce26ed24140e8974e68f9db2a5e9c",
+    "sha256": "4a709297e0a829f0f2ee8a7792a6d74da32d663c600565b7fffc860963b840c4",
+    "source": "https://zenodo.org/records/14590730/files/RE1-OB.zip?download=1"
+  },
+  "RE1-SS.zip": {
+    "bytes": 79089075,
+    "md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+    "sha256": "b4424b0b3863b7397712caa0f305ef59964b03784dfcb23e23e0a95a2e746f99",
+    "source": "https://zenodo.org/records/14590730/files/RE1-SS.zip?download=1"
+  },
+  "RE1-TT.zip": {
+    "bytes": 279663965,
+    "md5": "48a26925ce47fd4bcfbedbae4f31475b",
+    "sha256": "2b33b7ab07198e0d69f229e697bfcef794a656e8db73a1d732142effde17c595",
+    "source": "https://zenodo.org/records/14590730/files/RE1-TT.zip?download=1"
+  },
+  "RE2-OB.zip": {
+    "bytes": 1191025569,
+    "md5": "b9e23f8842c404b396ffd2becff15de4",
+    "sha256": "0605a36cdcad8a6ae0107f2357c9c91ecee2c4ab5d72579bffea0372d9747513",
+    "source": "https://zenodo.org/records/14590730/files/RE2-OB.zip?download=1"
+  },
+  "RE2-SS.zip": {
+    "bytes": 245629018,
+    "md5": "bd747a8fc7c5be00c613e13fbf9dd74b",
+    "sha256": "7aff9a3a0df7e2febbce4f75f0b7ba332da943aacadbffe6d5113a588ef6e295",
+    "source": "https://zenodo.org/records/14590730/files/RE2-SS.zip?download=1"
+  },
+  "RE2-TT.zip": {
+    "bytes": 2801345134,
+    "md5": "a7fbcd1ada406067dcc50771ae398408",
+    "sha256": "6706311d2c00d9f5a335f73f6a11f4ad4417522abed7e7ee8c88b8e898088805",
+    "source": "https://zenodo.org/records/14590730/files/RE2-TT.zip?download=1"
+  }
+}
