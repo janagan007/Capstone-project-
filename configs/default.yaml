@@ -1,0 +1,83 @@
+# Default experiment configuration.
+# Every number that affects results lives here so it can be reported in the
+# reproducibility checklist. Override with:  --config configs/my_run.yaml
+
+seed: 42
+
+paths:
+  raw_data: data/raw            # where download_data.py extracts the RCAEval zips
+  processed: data/processed     # cached, preprocessed cases (parquet + json)
+  artifacts: artifacts          # trained models, metrics, predictions
+  reports: reports              # EDA report and figures
+  topologies: configs/topologies
+
+datasets:
+  # Main dataset (training + evaluation) and generalisation dataset (M1, Section 2)
+  main: [RE1-OB, RE1-SS, RE1-TT]
+  generalisation: [RE2-OB, RE2-SS, RE2-TT]
+
+preprocessing:
+  # Same window as the RCAEval benchmark (main.py --length 20):
+  # 10 minutes before and 10 minutes after the fault injection time.
+  minutes_before: 10
+  minutes_after: 10
+  resample_seconds: 1           # RCAEval metrics are ~1 s; resampling makes it exact
+  drop_latency_p50: true        # RCAEval keeps p90 latency only
+  min_std: 1.0e-8               # columns with ~zero variance in the normal period are dropped
+  clip_z: 1.0e+6                # only guards against overflow
+  transform: slog               # sign(z) * log(1 + |z|): keeps ranking, no ties, small inputs
+
+labels:
+  # Point labels (agreed with student): t <  inject_time -> 0 (normal)
+  #                                     t >= inject_time -> 1 (anomalous)
+  scheme: point
+  report_point_adjust: false
+
+windows:
+  length: 60                    # time steps per window (60 s at 1 s resolution)
+  stride: 10                    # step between consecutive windows
+
+splits:
+  # Split by failure CASE, never by time step (prevents leakage).
+  train: 0.6
+  val: 0.2
+  test: 0.2
+  stratify_by: [system, fault]
+  leave_one_system_out: true
+
+graph:
+  # Service dependency graph source, in priority order:
+  #   traces  -> extracted from RE2 traces.csv (caller -> callee)
+  #   static  -> configs/topologies/<system>.json (published architecture)
+  #   none    -> no edges (used for the "graph removed" ablation)
+  sources: [traces, static]
+  merge_sources: true          # union of trace edges and the published architecture (traces are sampled)
+  aliases:                      # trace service name -> metric service name
+    frontendservice: frontend
+  max_trace_files: 3            # traces.csv files (per system) mined for caller -> callee edges
+  add_self_loops: true
+  undirected: true              # message passing in both directions
+
+models:
+  three_sigma:
+    k: 3.0                      # reference threshold; the evaluated threshold is tuned on validation
+  isolation_forest:
+    window: 60
+    n_estimators: 200
+    max_samples: 256
+    train_stride: 5
+  lstm_ae:
+    window: 60
+    hidden: 64
+    latent: 32
+    layers: 1
+    lr: 0.001
+    batch_size: 128
+    epochs: 30
+    patience: 5                 # early stopping on validation reconstruction loss
+    train_stride: 5
+    score_last: 10              # score = error over the last 10 steps of each window
+
+evaluation:
+  threshold: best_val_f1        # same rule for every model: maximise F1 on validation cases
+  rca_ks: [1, 2, 3, 4, 5]

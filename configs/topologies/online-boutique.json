@@ -1,0 +1,21 @@
+{
+  "system": "online-boutique",
+  "source": "Published architecture of Google's microservices-demo (Online Boutique), README architecture diagram. Edges are caller -> callee.",
+  "edges": [
+    ["frontend", "adservice"],
+    ["frontend", "cartservice"],
+    ["frontend", "checkoutservice"],
+    ["frontend", "currencyservice"],
+    ["frontend", "productcatalogservice"],
+    ["frontend", "recommendationservice"],
+    ["frontend", "shippingservice"],
+    ["checkoutservice", "cartservice"],
+    ["checkoutservice", "currencyservice"],
+    ["checkoutservice", "emailservice"],
+    ["checkoutservice", "paymentservice"],
+    ["checkoutservice", "productcatalogservice"],
+    ["checkoutservice", "shippingservice"],
+    ["recommendationservice", "productcatalogservice"],
+    ["cartservice", "redis"]
+  ]
+}

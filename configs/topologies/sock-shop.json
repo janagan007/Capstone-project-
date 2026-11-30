@@ -1,0 +1,20 @@
+{
+  "system": "sock-shop",
+  "source": "Published architecture of Weaveworks Sock Shop (microservices-demo design docs). Edges are caller -> callee. RCAEval has no traces for Sock Shop, so this static graph is used (fallback stated in Milestone 1).",
+  "edges": [
+    ["front-end", "catalogue"],
+    ["front-end", "carts"],
+    ["front-end", "orders"],
+    ["front-end", "user"],
+    ["orders", "carts"],
+    ["orders", "user"],
+    ["orders", "payment"],
+    ["orders", "shipping"],
+    ["shipping", "rabbitmq"],
+    ["queue-master", "rabbitmq"],
+    ["catalogue", "catalogue-db"],
+    ["carts", "carts-db"],
+    ["orders", "orders-db"],
+    ["user", "user-db"]
+  ]
+}
