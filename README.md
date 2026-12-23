@@ -24,7 +24,7 @@ Full definition: [`docs/milestones/Milestone1_Project_Definition.pdf`](docs/mile
 | 1 | Repo scaffold, data download + checksums, preprocessing, splits, service graph, EDA | ✅ |
 | 2 | Baselines (3-sigma, Isolation Forest), LSTM autoencoder, evaluation (F1, time-to-detect, AC@k), BARO reference | ✅ |
 | 4 | Secured FastAPI service (API keys, RBAC, rate limiting), Streamlit dashboard, Docker Compose, C4 diagrams | ✅ (ahead of plan) |
-| 3 | GNN, graph-removed ablation, leave-one-system-out | ⏳ Weeks 9–10 |
+| 3 | Graph forecasting network (GNN), no-graph and shuffled-graph ablations, graph-aware ranking, leave-one-system-out, Wilcoxon tests | ✅ |
 
 ## Repository layout
 
@@ -36,7 +36,7 @@ docker/             Dockerfile (API + dashboard image)            docker-compose
 docs/               adr/ (design decisions), architecture/ (C4), api_inventory.md, data.md, demo_script.md, milestones/
 notebooks/          01_eda.ipynb
 scripts/            download_data.py, preprocess.py, create_api_key.py
-src/archad/         data/, models/ (3-sigma, IF, LSTM-AE, BARO), evaluation/, service/ (FastAPI), dashboard/ (Streamlit), eda.py
+src/archad/         data/, models/ (3-sigma, IF, LSTM-AE, GNN, BARO), evaluation/, service/ (FastAPI), dashboard/ (Streamlit), eda.py
 tests/              pytest suite (runs on a small SYNTHETIC fixture, no download needed)
 ```
 
@@ -50,7 +50,7 @@ py -3.11 -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements-dev.txt
 pip install -e .
-pytest                                 # should print "37 passed" (about 30 s)
+pytest                                 # should print "39 passed" (about 1 min)
 ```
 
 ## Reproduce Phase 1
@@ -86,7 +86,17 @@ uvicorn archad.service.app:app --host 127.0.0.1 --port 8000
 streamlit run src/archad/dashboard/app.py
 ```
 
-Outputs: `artifacts/m2/results.md` (tables), `detection.csv`, `rca.csv`, `rca_by_fault.csv`, `run_info.json` (hardware, seed, hyperparameters), `figures/`.
+## Reproduce the final results (GNN, ablations, leave-one-system-out)
+
+```powershell
+python -m archad.evaluation.run_final            # about 2 h on 2 CPU cores -> artifacts/final/
+python -m archad.evaluation.run_final --part insystem   # or only one experiment
+python -m archad.evaluation.run_final --part loso
+```
+
+Outputs: `artifacts/final/rca.csv`, `detection.csv`, `ranks.csv`, `significance.csv`, `loso_*.csv`, `figures/`.
+
+Milestone 2 outputs: `artifacts/m2/results.md` (tables), `detection.csv`, `rca.csv`, `rca_by_fault.csv`, `run_info.json` (hardware, seed, hyperparameters), `figures/`.
 
 ## Method summary (Phase 1)
 
