@@ -73,3 +73,33 @@ def test_baro_ranks_injected_service_first():
     df = pd.DataFrame({"a_cpu": rng.normal(1, 0.1, n) + y * 5, "b_cpu": rng.normal(1, 0.1, n),
                        "c_mem": np.full(n, 5e8)})           # constant column is dropped, as in BARO
     assert baro_rank(df, y)[0] == "a"
+
+
+def test_gnn_trains_scores_and_ablations_differ_only_in_graph(tmp_path):
+    from archad.models.gnn import GraphDetector, normalised_adjacency, shuffled_adjacency
+
+    x, m, y = toy(T=300, S=3, K=2, fault_at=220, root=1)
+    A = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], float)
+    An = normalised_adjacency(A)
+    assert np.allclose(An, An.T) and np.all(np.diag(An) > 0)
+    Ash = shuffled_adjacency(A, 0)
+    assert Ash.sum() == A.sum() and sorted(Ash.sum(0)) == sorted(A.sum(0))   # same degrees
+    for graph in ("true", "none", "shuffled"):
+        det = GraphDetector(graph=graph, window=20, hidden=8, epochs=2, patience=1, train_stride=5, verbose=False)
+        det.fit_graphs([(x[y == 0], m, A)], [(x[:150], m, A)])
+        s, ss = det.score(x, m, A)
+        assert np.isnan(s[:20]).all() and ss.shape == (300, 3)
+        assert np.nanmean(s[y == 1]) > np.nanmean(s[y == 0])
+    det.save(tmp_path / "g.pt")
+    s2, _ = GraphDetector.load(tmp_path / "g.pt", k=2).score(x, m, A)
+    np.testing.assert_allclose(np.nan_to_num(s), np.nan_to_num(s2), rtol=1e-5)
+
+
+def test_graph_rerank_demotes_callers_of_anomalous_services():
+    from archad.evaluation.run_final import graph_rerank
+
+    # a -> b (a calls b). b is the root cause; a is slightly more anomalous (victim).
+    A_dir = np.array([[0, 1], [0, 0]], float)
+    agg = np.array([5.0, 4.0])
+    assert graph_rerank(agg, ["a", "b"], A_dir, 0.0) == ["a", "b"]
+    assert graph_rerank(agg, ["a", "b"], A_dir, 0.5) == ["b", "a"]

@@ -78,6 +78,19 @@ models:
     train_stride: 5
     score_last: 10              # score = error over the last 10 steps of each window
 
+  gnn:                          # architecture-aware model (Phase 3, ADR 0006)
+    window: 60
+    hidden: 64
+    gcn_layers: 2
+    dropout: 0.1
+    lr: 0.001
+    batch_size: 64
+    epochs: 20
+    patience: 4
+    train_stride: 10
+    score_last: 10
+    seeds: [42, 7, 2026]        # GNN and no-graph ablation are repeated with 3 seeds
+
 evaluation:
   threshold: best_val_f1        # same rule for every model: maximise F1 on validation cases
   rca_ks: [1, 2, 3, 4, 5]
