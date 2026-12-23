@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "quick": false,
+  "part": "all",
+  "minutes": 214.6,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "torch": "2.15.0+cu132",
+    "cuda": false,
+    "ram_gb": 8.4
+  },
+  "gnn": {
+    "window": 60,
+    "hidden": 64,
+    "gcn_layers": 2,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 20,
+    "patience": 4,
+    "train_stride": 10,
+    "score_last": 10,
+    "seeds": [
+      42,
+      7,
+      2026
+    ]
+  }
+}
