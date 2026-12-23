@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SystemName = Literal["online-boutique", "sock-shop", "train-ticket"]
-ModelName = Literal["3-sigma", "isolation-forest", "lstm-ae"]
+ModelName = Literal["gnn", "3-sigma", "isolation-forest", "lstm-ae"]
 _METRIC_RE = re.compile(r"^[A-Za-z0-9._\-]{1,128}$")
 
 MIN_POINTS, MAX_POINTS, MAX_METRICS = 120, 7200, 1000

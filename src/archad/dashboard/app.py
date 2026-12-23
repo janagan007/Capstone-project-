@@ -123,6 +123,17 @@ def results_view() -> None:
     st.dataframe(pd.DataFrame(data["detection"]), use_container_width=True)
     st.subheader("Root-cause localisation")
     st.dataframe(pd.DataFrame(data["rca"]), use_container_width=True)
+    if data.get("final_rca"):
+        st.subheader("Final experiments: GNN vs graph ablations (Avg@5, seed 42)")
+        f = pd.DataFrame(data["final_rca"])
+        f = f[~f["model"].str.endswith("+graph-rca")]
+        st.dataframe(f.pivot_table(index=["split", "model"], columns="system", values="Avg@5").round(3),
+                     use_container_width=True)
+    if data.get("final_loso_rca"):
+        st.subheader("Leave-one-system-out: Avg@5 on a system the model never saw")
+        f = pd.DataFrame(data["final_loso_rca"])
+        st.dataframe(f.pivot_table(index=["split", "model"], columns="system", values="Avg@5").round(3),
+                     use_container_width=True)
 
 
 def score_view() -> None:
@@ -134,25 +145,31 @@ def score_view() -> None:
     system = c1.selectbox("System", sorted(idx["system"].unique()))
     sub = idx[idx["system"] == system]
     case_id = c2.selectbox("Held-out failure case", sub["case_id"].tolist())
-    model = c3.selectbox("Model", ["lstm-ae", "isolation-forest", "3-sigma"])
+    model = c3.selectbox("Model", ["gnn", "lstm-ae", "isolation-forest", "3-sigma"],
+                         help="gnn = architecture-aware graph model (final); others = Milestone 2 models")
     use_inject = st.checkbox("Use the known fault time for root-cause ranking (RCAEval protocol)", value=False)
-    if not st.button("Score this case", type="primary"):
-        return
     row = sub.set_index("case_id").loc[case_id].copy()
     row["case_id"] = case_id
-    payload = {"system": system, "model": model, **case_payload(row)}
-    if use_inject:
-        payload["inject_time"] = int(row["inject_time"])
-    with st.spinner("Scoring…"):
-        r = api("POST", "/v1/score", json=payload)
-    if r.status_code != 200:
-        st.error(f"API returned {r.status_code}: {r.json().get('detail')}")
+    if st.button("Score this case", type="primary"):
+        payload = {"system": system, "model": model, **case_payload(row)}
+        if use_inject:
+            payload["inject_time"] = int(row["inject_time"])
+        with st.spinner("Scoring…"):
+            r = api("POST", "/v1/score", json=payload)
+        if r.status_code != 200:
+            st.error(f"API returned {r.status_code}: {r.json().get('detail')}")
+            return
+        # keep the result in this session so it survives Streamlit reruns (cleared on logout)
+        st.session_state["last_score"] = {"key": (case_id, model, use_inject), "res": r.json(),
+                                          "inject_time": int(row["inject_time"]), "root_cause": row["root_cause"]}
+    last = st.session_state.get("last_score")
+    if not last or last["key"] != (case_id, model, use_inject):
         return
-    res = r.json()
+    res = last["res"]
     t = np.array(res["time"]) - res["time"][0]
     chart = pd.DataFrame({"anomaly score": res["scores"], "threshold": res["threshold"]}, index=t)
     st.line_chart(chart, x_label="seconds since start", height=280)
-    inj_s = int(row["inject_time"]) - res["time"][0]
+    inj_s = last["inject_time"] - res["time"][0]
     a, b, c = st.columns(3)
     a.metric("Fault injected at", f"{inj_s} s")
     if res["first_alarm_time"]:
@@ -160,12 +177,12 @@ def score_view() -> None:
         b.metric("First alarm", f"{alarm_s} s", delta=f"{alarm_s - inj_s:+d} s vs fault", delta_color="inverse")
     else:
         b.metric("First alarm", "none")
-    c.metric("True root cause", row["root_cause"])
+    c.metric("True root cause", last["root_cause"])
     st.subheader("Ranked root-cause services")
     rc = pd.DataFrame(res["root_causes"])
     if not rc.empty:
         rc.insert(0, "rank", range(1, len(rc) + 1))
-        rc["correct"] = rc["service"] == row["root_cause"]
+        rc["correct"] = rc["service"] == last["root_cause"]
         st.dataframe(rc, use_container_width=True, hide_index=True)
     else:
         st.info("No alarm, so no root-cause ranking (tick the box to use the known fault time).")

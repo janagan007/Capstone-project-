@@ -16,7 +16,9 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from ..data.graph import adjacency
 from ..data.preprocess import clean, normalise, to_service_tensor
+from ..models.gnn import GraphDetector
 from ..models.base import rank_services
 from ..models.isolation_forest import IForestDetector
 from ..models.lstm_ae import LSTMAEDetector
@@ -31,8 +33,9 @@ class ModelRegistry:
     directory (written by our training script), never from user input.
     """
 
-    def __init__(self, artifacts_dir: Path):
+    def __init__(self, artifacts_dir: Path, final_dir: Path | None = None):
         self.root = Path(artifacts_dir)
+        self.final = Path(final_dir) if final_dir else None
         self._cache: dict[str, dict] = {}
         self._lock = threading.Lock()
 
@@ -50,19 +53,28 @@ class ModelRegistry:
                 ifc = meta["config"]["isolation_forest"]
                 iforest = IForestDetector(window=ifc["window"])
                 iforest.model = joblib.load(mdir / "isolation_forest.joblib")
-                self._cache[system] = {
-                    "meta": meta,
-                    "models": {
-                        "3-sigma": ThreeSigma(k=meta["config"]["three_sigma"]["k"]),
-                        "isolation-forest": iforest,
-                        "lstm-ae": LSTMAEDetector.load(mdir / "lstm_ae.pt"),
-                    },
+                models = {
+                    "3-sigma": ThreeSigma(k=meta["config"]["three_sigma"]["k"]),
+                    "isolation-forest": iforest,
+                    "lstm-ae": LSTMAEDetector.load(mdir / "lstm_ae.pt"),
                 }
+                adj = None
+                gnn_pt = self.final / "models" / system / "gnn.pt" if self.final else None
+                graph_json = self.final / "graphs" / f"{system}.json" if self.final else None
+                if gnn_pt and gnn_pt.exists() and graph_json.exists():
+                    graph = json.loads(graph_json.read_text())
+                    adj = adjacency(graph, meta["vocab"], undirected=True, self_loops=False)
+                    models["gnn"] = GraphDetector.load(gnn_pt)
+                    gmeta = json.loads((self.final / "gnn_meta.json").read_text())
+                    meta = {**meta, "thresholds": {**meta["thresholds"], "gnn": gmeta[system]["gnn"]["threshold"]}}
+                self._cache[system] = {"meta": meta, "models": models, "adjacency": adj}
             return self._cache[system]
 
 
 def score_request(req: ScoreRequest, registry: ModelRegistry, reference_seconds: int) -> dict:
     entry = registry.get(req.system)
+    if req.model not in entry["models"]:
+        raise KeyError(req.model)
     meta, det = entry["meta"], entry["models"][req.model]
     vocab: list[str] = meta["vocab"]
     window = meta["config"]["lstm_ae"]["window"]
@@ -90,7 +102,7 @@ def score_request(req: ScoreRequest, registry: ModelRegistry, reference_seconds:
     if not present:
         raise ValueError("none of the submitted services are known for this system")
 
-    scores, svc = det.score(x, m)
+    scores, svc = det.score(x, m, entry["adjacency"]) if req.model == "gnn" else det.score(x, m)
     thr = float(meta["thresholds"][req.model])
     after_ref = time >= ref_end
     alarms = np.where(after_ref & (np.nan_to_num(scores, nan=-np.inf) >= thr))[0]

@@ -16,6 +16,7 @@ def _int(name: str, default: int) -> int:
 @dataclass(frozen=True)
 class Settings:
     artifacts_dir: Path
+    final_dir: Path
     keys_file: Path
     audit_file: Path
     enable_docs: bool
@@ -28,6 +29,7 @@ class Settings:
 def get_settings() -> Settings:
     return Settings(
         artifacts_dir=Path(os.environ.get("ARCHAD_ARTIFACTS", "artifacts/m2")),
+        final_dir=Path(os.environ.get("ARCHAD_FINAL_ARTIFACTS", "artifacts/final")),
         keys_file=Path(os.environ.get("ARCHAD_KEYS_FILE", "secrets/api_keys.json")),
         audit_file=Path(os.environ.get("ARCHAD_AUDIT_FILE", "logs/audit.jsonl")),
         enable_docs=os.environ.get("ARCHAD_ENABLE_DOCS", "false").lower() == "true",

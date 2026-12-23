@@ -29,7 +29,7 @@ settings = get_settings()
 keys = KeyStore(settings.keys_file)
 limiter = RateLimiter()
 audit = AuditLog(settings.audit_file)
-registry = ModelRegistry(settings.artifacts_dir)
+registry = ModelRegistry(settings.artifacts_dir, settings.final_dir)
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 app = FastAPI(
@@ -99,6 +99,7 @@ def models(_: Principal = Depends(require("viewer"))):
     for system in registry.systems():
         meta = registry.get(system)["meta"]
         out.append({"system": system, "services": len(meta["vocab"]), "thresholds": meta["thresholds"],
+                    "models": sorted(registry.get(system)["models"]),
                     "lstm_ae_parameters": meta["lstm_ae_parameters"]})
     return {"models": out}
 
@@ -109,6 +110,14 @@ def results(_: Principal = Depends(require("viewer"))):
     for name in ("detection", "rca"):
         f = settings.artifacts_dir / f"{name}.csv"
         out[name] = pd.read_csv(f).round(4).to_dict(orient="records") if f.exists() else []
+    for name in ("rca", "loso_rca"):                       # final experiments (GNN + ablations)
+        f = settings.final_dir / f"{name}.csv"
+        if f.exists():
+            df = pd.read_csv(f)
+            if "seed" in df:
+                df = df[df["seed"] == 42]
+            cols = [c for c in ("system", "split", "model", "AC@1", "AC@3", "Avg@5", "cases") if c in df]
+            out[f"final_{name}"] = df[cols].round(3).to_dict(orient="records")
     return out
 
 
@@ -117,7 +126,7 @@ def score(req: ScoreRequest, _: Principal = Depends(require("operator", bucket="
     try:
         return score_request(req, registry, settings.reference_seconds)
     except KeyError:
-        raise HTTPException(404, "no trained model for this system") from None
+        raise HTTPException(404, "no trained model for this system and model") from None
     except ValueError as e:
         raise HTTPException(422, str(e)[:200]) from None
 
